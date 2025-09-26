@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Article
+{% endblock title %}
+
+{% block main %}
+<div class="container d-flex justify-content-center">
+  <form class="mt-5 col-4 d-flex flex-column" action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2 class="text-center">Article</h2>
+    {{form.as_p}}
+    <button type="submit" class="btn btn-primary">Send</button>
+  </form>
+</div>
+{% endblock main %}

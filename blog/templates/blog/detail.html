@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}
+Detail Page
+{% endblock title %}
+
+{% block main %}
+<div class="container">
+    <div class="card text-center col-9 mx-auto my-5">
+  <div class="card-header">
+    Featured
+  </div>
+  <div class="card-body">
+    <img src="{{article.get_image}}" width="100%"/>
+    <h5 class="card-title">{{article.title}}</h5>
+    <p class="card-text">{{article.info}}</p>
+      <div>
+          <a href="{% url 'home' %}" class="btn btn-primary">Go Back</a>
+          {% if request.user.is_authenticated and request.user.is_superuser %}
+          <a href="{% url 'update' article.pk %}" class="btn btn-success">Edite</a>
+          <a href="{% url 'delete' article.pk %}" class="btn btn-danger">Delete</a>
+          {% endif %}
+      </div>
+  </div>
+  <div class="card-footer text-body-secondary">
+    {{article.created_at}}
+  </div>
+</div>
+    {% if request.user.is_authenticated%}
+    <form action="{% url 'comment' article.pk %}" method="post" class="col-9 mx-auto my-5">
+        {% csrf_token %}
+        <h3>Add Comment</h3>
+        {{comment_form.as_p}}
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+    {% endif %}
+    <dev class="col-9 mx-auto gap-3">
+        {% for comment in comments %}
+        <div class="card my-3">
+            <div class="card-header">
+             {{comment.user.username}}
+            </div>
+            <div class="card-body">
+              <figure>
+                <blockquote class="blockquote">
+                  <p>{{comment.title}}</p>
+                </blockquote>
+                <figcaption class="blockquote-footer">
+                  <cite title="Source Title">{{comment.created_at}}</cite>
+                </figcaption>
+              </figure>
+            </div>
+</div>
+        {% endfor %}
+    </dev>
+</div>
+{% endblock main %}
